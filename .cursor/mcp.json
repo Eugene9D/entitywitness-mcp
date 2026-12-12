@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "entitywitness": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:Eugene9D/entitywitness-mcp"
+      ]
+    }
+  }
+}

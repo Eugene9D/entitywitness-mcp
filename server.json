@@ -1,0 +1,53 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Eugene9D/entitywitness",
+  "title": "EntityWitness",
+  "description": "Signed US vendor KYB: state entity standing, FL DBPR contractor licenses and OFAC SDN screening.",
+  "version": "1.0.0",
+  "websiteUrl": "https://entitywitness.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://entitywitness.com/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "Optional Stripe-issued prepaid credit key for paid tools.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "X-Payment-Proof",
+          "description": "Optional x402 proof: Base USDC tx hash or Solana USDC signature (0.25-0.75 USDC per call).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "entitywitness-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PLAYROCKETS_API_KEY",
+          "description": "Optional Stripe-issued prepaid credit key, forwarded as X-API-Key.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "X_PAYMENT_PROOF",
+          "description": "Optional x402 Base tx hash or Solana signature, forwarded as X-Payment-Proof.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

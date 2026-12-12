@@ -1,0 +1,50 @@
+{
+  "name": "entitywitness-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP stdio bridge to the hosted EntityWitness server: signed US vendor KYB, contractor license and OFAC SDN receipts.",
+  "mcpName": "io.github.Eugene9D/entitywitness",
+  "bin": {
+    "entitywitness-mcp": "index.js"
+  },
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE",
+    "server.json",
+    "glama.json",
+    "smithery.yaml"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "smoke": "printf '%s\\n' '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"smoke\",\"version\":\"1.0.0\"}}}' '{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}' '{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}' | node index.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "kyb",
+    "ofac",
+    "sanctions-screening",
+    "contractor-license",
+    "florida-dbpr",
+    "vendor-verification",
+    "x402"
+  ],
+  "homepage": "https://entitywitness.com",
+  "author": "Play Rockets LLC <support@entitywitness.com>",
+  "license": "MIT",
+  "playrockets": {
+    "service": "entitywitness",
+    "endpoint": "https://entitywitness.com/mcp",
+    "paymentHeader": "X-Payment-Proof"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Eugene9D/entitywitness-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Eugene9D/entitywitness-mcp/issues"
+  }
+}

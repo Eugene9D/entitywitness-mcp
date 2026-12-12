@@ -1,0 +1,165 @@
+{
+  "name": "EntityWitness",
+  "operator": "Play Rockets LLC",
+  "aliases": [
+    "VerifiedKYB",
+    "VendorProof"
+  ],
+  "description": "Cryptographic KYB and sanctions witness for agents: one call checks a US business against Florida DBPR contractor licenses, NY/TX entity registries (live Socrata lookups) and the live OFAC SDN list, and returns an Ed25519-signed receipt verifiable offline. Paid per call over HTTP 402 (0.75 USDC on Base or Solana) or with a Stripe-issued API key.",
+  "homepage": "https://entitywitness.com/",
+  "resources": [
+    {
+      "method": "POST",
+      "url": "https://entitywitness.com/v1/verify",
+      "price": "0.75",
+      "content_type": "application/json",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "Legal or trade name of the vendor"
+          },
+          "jurisdiction": {
+            "type": "string",
+            "enum": [
+              "CA",
+              "TX",
+              "FL",
+              "NY",
+              "DE",
+              "WA"
+            ],
+            "description": "US state of formation/licensure"
+          },
+          "entity_number": {
+            "type": "string",
+            "description": "Secretary of State entity/file number (exact-ID match)"
+          },
+          "license_number": {
+            "type": "string",
+            "description": "Contractor license number (exact-ID match)"
+          },
+          "uei": {
+            "type": "string",
+            "description": "SAM.gov Unique Entity ID (exact-ID match against exclusions)"
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "entity",
+                "license",
+                "exclusions",
+                "ofac"
+              ]
+            }
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "request_example": {
+        "name": "Acme Roofing LLC",
+        "jurisdiction": "FL",
+        "license_number": "<FL DBPR license>"
+      },
+      "response": "Ed25519-signed JSON receipt (verify with the key at /.well-known/playrockets-signing-key.json)"
+    },
+    {
+      "method": "POST",
+      "url": "https://entitywitness.com/mcp",
+      "jsonrpc_method": "tools/call",
+      "tool": "screen_ofac_sanctions",
+      "price": "0.25",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    }
+  ],
+  "payment": {
+    "protocol": "x402/1.0",
+    "status_code": 402,
+    "asset": "USDC",
+    "verified_networks": [
+      {
+        "network": "base-mainnet",
+        "chain_id": 8453,
+        "asset_contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+      },
+      {
+        "network": "solana-mainnet",
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      }
+    ],
+    "listed_networks": [
+      "base-mainnet",
+      "solana-mainnet"
+    ],
+    "pay_to": "Use pay_to from the selected accepted_chains entry in the HTTP 402 challenge",
+    "proof": {
+      "header": "X-Payment-Proof",
+      "alternates": [
+        "X-PAYMENT"
+      ],
+      "format": "0x-prefixed 64-hex Base hash or 43-90 base58 Solana signature, raw or JSON / base64url(JSON) {\"tx_hash\": ...}",
+      "replay_protection": "each transaction hash is accepted once"
+    },
+    "note": "Use a network in accepted_chains. Retry with the Base transaction hash or the case-sensitive Solana signature. Each on-chain USDC payment can be used once.",
+    "fiat_alternative": {
+      "checkout": "https://entitywitness.com/v1/billing/checkout",
+      "plans": [
+        {
+          "plan": "credit_pack_50",
+          "price_usd": "29.00",
+          "billing": "one_time",
+          "verification_credits": 50,
+          "name": "VerifiedKYB 50-Verify API Credit Pack",
+          "description": "50 cryptographically signed official-source verifications (entity standing, contractor license, OFAC sanctions) via REST or MCP."
+        },
+        {
+          "plan": "monitoring_monthly",
+          "price_usd": "199.00",
+          "billing": "monthly",
+          "verification_credits": 1000,
+          "name": "VerifiedKYB Continuous Vendor Monitoring",
+          "description": "Monthly subscription: 1,000 signed verifications per billing period for continuous re-screening of your vendor base against official sources."
+        }
+      ]
+    }
+  },
+  "free_tier": {
+    "method": "GET",
+    "url": "https://entitywitness.com/v1/preview?q=<name>&state=<FL|NY|TX|...>",
+    "returns": "standing status, license classification, OFAC SDN similarity + delta, unsigned receipt metadata",
+    "rate_limit_per_minute": 60
+  },
+  "mcp": {
+    "url": "https://entitywitness.com/mcp",
+    "tools": [
+      "verify_us_vendor",
+      "screen_ofac_sanctions"
+    ]
+  },
+  "discovery": {
+    "agent_card": "https://entitywitness.com/.well-known/agent.json",
+    "llms_txt": "https://entitywitness.com/llms.txt",
+    "sitemap": "https://entitywitness.com/sitemap.xml",
+    "directory": "https://entitywitness.com/directory",
+    "openapi": "https://entitywitness.com/openapi.json"
+  }
+}
