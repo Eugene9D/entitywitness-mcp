@@ -262,7 +262,7 @@
               headers,
               body: JSON.stringify({
                 jsonrpc: '2.0', id: 2, method: 'tools/call',
-                params: { name: 'screen_ofac_sanctions', arguments: { name: name || lic || 'TEST' } }
+                params: { name: 'plan_evidence', arguments: { name: name || 'SUNSHINE ROOFING LLC', task: 'vendor_verify', jurisdiction: 'FL', checks: ['license', 'ofac'], max_usdc: '0.75' } }
               })
             });
             const data = await res.json();

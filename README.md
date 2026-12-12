@@ -24,7 +24,7 @@ Or connect directly over Streamable HTTP: `https://entitywitness.com/mcp`.
 
 | Tool | Cost | Description |
 |------|------|-------------|
-| `screen_ofac_sanctions` | **Free** | Screens an entity or individual against the official US Treasury OFAC SDN list (`39,800+` entries). |
+| `screen_ofac_sanctions` | `$0.25` USDC `x402` or credit | Screens an entity or individual against the official US Treasury OFAC SDN list (`39,800+` entries). |
 | `plan_evidence` | **Free** | Returns an Ed25519-signed 15-minute spend-approval quote prior to paid verification. |
 | `verify_us_vendor` | `$0.75` USDC `x402` (Base/Solana) or Stripe API key | Full multi-registry contractor license + OFAC SDN audit with Ed25519-signed compliance receipt. |
 
