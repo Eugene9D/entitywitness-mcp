@@ -1,6 +1,7 @@
 # entitywitness-mcp - Official MCP Server for Signed US Contractor License & OFAC SDN Verification
 
 [![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-com.entitywitness%2Fentitywitness-4875ff)](https://registry.modelcontextprotocol.io/v0.1/servers?search=entitywitness)
+[![entitywitness-mcp MCP server](https://glama.ai/mcp/servers/Eugene9D/entitywitness-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Eugene9D/entitywitness-mcp)
 [![Live Endpoint](https://img.shields.io/badge/Streamable_HTTP-entitywitness.com%2Fmcp-20c997)](https://entitywitness.com/mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -34,6 +35,15 @@ Check contractor license standing & expiry directly inside your construction dra
 ```excel
 =IMPORTDATA("https://entitywitness.com/v1/sheets/license?fl=CCC1337506")
 ```
+
+
+## Glama MCP Directory & Online Inspector
+
+[![entitywitness-mcp MCP server](https://glama.ai/mcp/servers/Eugene9D/entitywitness-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Eugene9D/entitywitness-mcp)
+
+Browse **EntityWitness** on Glama ([MCP Server Listing](https://glama.ai/mcp/servers/Eugene9D/entitywitness-mcp) | [Remote Connector Listing](https://glama.ai/mcp/connectors/com.entitywitness/entitywitness)) where you can:
+- Inspect every tool schema, safety annotation, and live quality score before installing.
+- Test the live server online in your browser using the [Glama MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## License
 
